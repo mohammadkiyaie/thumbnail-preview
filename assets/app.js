@@ -704,9 +704,7 @@
     // small label
     ctx.fillStyle = '#d8b4fe';
     ctx.font = 'bold 34px Inter, Arial, sans-serif';
-    ctx.fillStyle = '#d8b4fe';
-  ctx.font = 'bold 34px Inter, Arial, sans-serif';
-  ctx.fillText('PREVIEW', 100, 150);
+    ctx.fillText('MEROVIEE', 100, 150);
 
     // main text
     ctx.fillStyle = '#ffffff';
@@ -820,7 +818,7 @@
       // branding
       ctx.fillStyle = 'rgba(216,180,254,0.9)';
       ctx.font = '700 18px Inter, Arial, sans-serif';
-      ctx.fillText('YouTube Thumbnail Preview', 30, H - 26);
+      ctx.fillText('Preview by meroviee.com', 30, H - 26);
 
       // mode label
       ctx.fillStyle = '#888888';

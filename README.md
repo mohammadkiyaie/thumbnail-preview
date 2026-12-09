@@ -2,7 +2,7 @@
 
 A free, browser-based tool to preview YouTube thumbnails and catch common issues before publishing.
 
-![YouTube Thumbnail Preview Tool](./assets/screenshot-preview.svg)
+![YouTube Thumbnail Preview Tool](./assets/preview-image.png)
 
 ## What it does
 
@@ -36,7 +36,7 @@ youtube-thumbnail-preview/
 ├── assets/
 │   ├── style.css       # UI styles
 │   ├── app.js          # Tool logic (preview, checks, feedback)
-│   └── screenshot-preview.svg
+│   └── preview-imge.png
 ├── LICENSE
 └── README.md
 ```

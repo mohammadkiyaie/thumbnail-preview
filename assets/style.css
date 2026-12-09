@@ -299,30 +299,39 @@
   color: #d7dbea;
 }
 
-.mv-tp__input {
+.mv-tp .mv-tp__input,
+.mv-tp input.mv-tp__input,
+.mv-tp input[type="text"].mv-tp__input {
+  display: block;
   width: 100%;
   min-height: 44px;
   padding: 10px 13px;
   font-family: var(--mv-font);
   font-size: 14px;
-  color: #f5f3ff;
-  background: #0f1319;
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 10px;
-  transition: border-color .18s ease, box-shadow .18s ease;
+  line-height: 1.4;
+  color: #f5f3ff !important;
+  background-color: #0f1319 !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  border-radius: 10px !important;
+  box-shadow: none;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
 }
 
-.mv-tp__input::placeholder {
+.mv-tp .mv-tp__input::placeholder {
   color: #6f7890;
 }
 
-.mv-tp__input:hover {
-  border-color: rgba(192, 132, 252, 0.4);
+.mv-tp .mv-tp__input:hover {
+  border-color: rgba(192, 132, 252, 0.4) !important;
 }
 
-.mv-tp__input:focus {
-  border-color: rgba(192, 132, 252, 0.7);
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.16);
+.mv-tp .mv-tp__input:focus,
+.mv-tp input.mv-tp__input:focus {
+  border-color: rgba(192, 132, 252, 0.7) !important;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.16) !important;
   outline: none;
 }
 
@@ -348,8 +357,15 @@
 
 .mv-tp__mode input {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
   opacity: 0;
-  pointer-events: none;
+  cursor: pointer;
+  z-index: 2;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .mv-tp__mode span {
@@ -365,6 +381,9 @@
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 9px;
   transition: all .18s ease;
+  position: relative;
+  z-index: 1;
+  user-select: none;
 }
 
 .mv-tp__mode:hover span {
@@ -377,6 +396,11 @@
   background: rgba(168, 85, 247, 0.18);
   border-color: rgba(192, 132, 252, 0.7);
   box-shadow: inset 0 0 0 1px rgba(192, 132, 252, 0.25);
+}
+
+.mv-tp__mode input:focus-visible + span {
+  outline: 2px solid #c084fc;
+  outline-offset: 2px;
 }
 
 /* Toggles */
