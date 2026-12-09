@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Meroviee Thumbnail Preview
  * Description: YouTube thumbnail safe-zone & preview tool for Meroviee. Use shortcode: [mv_thumbnail_preview]
- * Version: 1.0.0
+ * Version: 1.4.1
  * Author: Meroviee
  * License: GPL-2.0-or-later
  */
@@ -11,17 +11,21 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('MVTP_VERSION', '1.0.0');
+define('MVTP_VERSION', '1.4.1');
 define('MVTP_PATH', plugin_dir_path(__FILE__));
 define('MVTP_URL', plugin_dir_url(__FILE__));
 
 add_shortcode('mv_thumbnail_preview', function ($atts) {
     $atts = shortcode_atts([
-        'cta_url' => 'https://meroviee.com/product/master-meroviee/',
-        'cta_label' => 'Get Thumbnail Packs',
-        'cta_secondary_url' => 'https://meroviee.com/shop/',
-        'cta_secondary_label' => 'Browse All Packs',
+        'cta_url' => 'https://meroviee.com/product/master-youtube/',
+        'cta_label' => 'Get Master YouTube Pack',
+        'cta_secondary_url' => 'https://meroviee.com/product/master-meroviee/',
+        'cta_secondary_label' => 'See Master Meroviee Bundle',
     ], $atts, 'mv_thumbnail_preview');
+
+    // Ensure labels are never empty
+    if (empty(trim($atts['cta_label']))) { $atts['cta_label'] = 'Get Master YouTube Pack'; }
+    if (empty(trim($atts['cta_secondary_label']))) { $atts['cta_secondary_label'] = 'See Master Meroviee Bundle'; }
 
     wp_enqueue_style(
         'mv-thumbnail-preview',
